@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Multidisciplinar</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f2f5; display: flex; justify-content: center; align-items: center; min-height: 100vh; margin: 0; }
+        .quiz-container { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 25px rgba(0,0,0,0.1); width: 100%; max-width: 500px; }
+        h1 { text-align: center; color: #1a73e8; margin-bottom: 20px; }
+        .question { font-size: 1.2rem; font-weight: bold; margin-bottom: 20px; color: #333; }
+        .options { display: flex; flex-direction: column; gap: 10px; }
+        button.option-btn { padding: 12px; border: 2px solid #ddd; border-radius: 8px; background: white; cursor: pointer; transition: all 0.2s; text-align: left; font-size: 1rem; }
+        button.option-btn:hover { background-color: #e8f0fe; border-color: #1a73e8; }
+        #result-container { text-align: center; display: none; }
+        .score { font-size: 2rem; font-weight: bold; color: #1a73e8; }
+        .category-tag { font-size: 0.8rem; text-transform: uppercase; color: #666; margin-bottom: 5px; display: block; }
+    </style>
+</head>
+<body>
+
+<div class="quiz-container">
+    <div id="quiz">
+        <h1>🎓 Quiz General</h1>
+        <div id="question-box">
+            <span id="category" class="category-tag"></span>
+            <div id="question-text" class="question"></div>
+            <div id="options-box" class="options"></div>
+        </div>
+    </div>
+    
+    <div id="result-container">
+        <h1>Felicitări!</h1>
+        <p>Ai finalizat testul.</p>
+        <div class="score" id="score-text"></div>
+        <button onclick="location.reload()" style="margin-top:20px; padding:10px 20px; cursor:pointer;">Restart Quiz</button>
+    </div>
+</div>
+
+<script>
+    const quizData = [
+        {
+            category: "Matematică",
+            question: "Care este valoarea lui x în ecuația 2x + 10 = 26?",
+            options: ["6", "8", "10", "12"],
+            correct: 1
+        },
+        {
+            category: "Informatică",
+            question: "Ce extensie are de regulă un fișier care conține structura unei pagini web?",
+            options: [".exe", ".css", ".html", ".js"],
+            correct: 2
+        },
+        {
+            category: "Fizică",
+            question: "Care este unitatea de măsură pentru forță în Sistemul Internațional?",
+            options: ["Watt", "Joule", "Newton", "Pascal"],
+            correct: 2
+        },
+        {
+            category: "Istorie",
+            question: "În ce an a avut loc Marea Unire a României?",
+            options: ["1859", "1877", "1918", "1945"],
+            correct: 2
+        },
+        {
+            category: "Geografie",
+            question: "Care este cel mai lung fluviu din Europa?",
+            options: ["Dunărea", "Volga", "Rin", "Sena"],
+            correct: 1
+        }
+    ];
+
+    let currentQuestion = 0;
+    let score = 0;
+
+    const questionText = document.getElementById("question-text");
+    const optionsBox = document.getElementById("options-box");
+    const categoryTag = document.getElementById("category");
+    const quizBox = document.getElementById("quiz");
+    const resultBox = document.getElementById("result-container");
+    const scoreText = document.getElementById("score-text");
+
+    function loadQuiz() {
+        const currentData = quizData[currentQuestion];
+        categoryTag.innerText = currentData.category;
+        questionText.innerText = currentData.question;
+        optionsBox.innerHTML = "";
+
+        currentData.options.forEach((option, index) => {
+            const btn = document.createElement("button");
+            btn.classList.add("option-btn");
+            btn.innerText = option;
+            btn.onclick = () => checkAnswer(index);
+            optionsBox.appendChild(btn);
+        });
+    }
+
+    function checkAnswer(selected) {
+        if (selected === quizData[currentQuestion].correct) {
+            score++;
+        }
+        
+        currentQuestion++;
+
+        if (currentQuestion < quizData.length) {
+            loadQuiz();
+        } else {
+            showResults();
+        }
+    }
+
+    function showResults() {
+        quizBox.style.display = "none";
+        resultBox.style.display = "block";
+        scoreText.innerText = `${score} / ${quizData.length}`;
+    }
+
+    loadQuiz();
+</script>
+
+</body>
+</html>
